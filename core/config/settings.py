@@ -17,11 +17,13 @@ class Settings(BaseSettings):
     binance_futures_ws: str = "wss://fstream.binance.com/stream"
     binance_delivery_rest: str = "https://dapi.binance.com"
     binance_delivery_ws: str = "wss://dstream.binance.com/stream"
-    evm_ethereum_rpc: str = ""
-    evm_arbitrum_rpc: str = ""
-    evm_base_rpc: str = ""
-    evm_bnb_rpc: str = ""
-    evm_optimism_rpc: str = ""
+    # Keyless public RPCs for low-volume development reads only.
+    # Override these in .env with a dedicated provider for sustained indexing.
+    evm_ethereum_rpc: str = "https://ethereum-rpc.publicnode.com"
+    evm_arbitrum_rpc: str = "https://arb1.arbitrum.io/rpc"
+    evm_base_rpc: str = "https://mainnet.base.org"
+    evm_bnb_rpc: str = "https://bsc.drpc.org"
+    evm_optimism_rpc: str = "https://mainnet.optimism.io"
     solana_rpc: str = "https://api.mainnet-beta.solana.com"
     market_data_enabled: bool = False
     symbol_sync_interval_seconds: int = 3600
