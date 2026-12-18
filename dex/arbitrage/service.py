@@ -108,13 +108,17 @@ class DexArbitrageService:
                 if native_usd is None or native_usd <= 0:
                     summaries[chain] = {"status": "skipped", "reason": "GAS_TOKEN_USD_PRICE_UNAVAILABLE"}
                     continue
-                quoter = self.quoters.get(chain)
-                if not quoter:
-                    pools = [p for p in pools if p.family != "concentrated_v3"]
+                chain_quoters = self.quoters.get(chain, {})
+                if not isinstance(chain_quoters, dict):
+                    chain_quoters = {}
+                pools = [
+                    p for p in pools
+                    if p.family != "concentrated_v3" or p.protocol in chain_quoters
+                ]
                 if not pools:
-                    summaries[chain] = {"status": "skipped", "reason": "NO_SUPPORTED_POOLS_OR_V3_QUOTER"}
+                    summaries[chain] = {"status": "skipped", "reason": "NO_SUPPORTED_POOLS_OR_PROTOCOL_QUOTER"}
                     continue
-                provider = EVMQuoteProvider(rpc, quoter_address=quoter)
+                provider = EVMQuoteProvider(rpc, quoter_addresses=chain_quoters)
                 # Conservative planning estimate only. Actual gas must be measured by transaction simulation.
                 max_hops = int(self.scan_config.get("max_hops", 3))
                 gas_units = 110_000 + 120_000 * max_hops
@@ -136,7 +140,7 @@ class DexArbitrageService:
                     "gas_price_wei": str(gas_price_wei),
                     "gas_units_estimate": gas_units,
                     "gas_cost_usd_estimate": str(gas_cost_usd),
-                    "v3_quoter_configured": bool(quoter),
+                    "v3_quoter_protocols": sorted(chain_quoters.keys()),
                 }
             except Exception as exc:
                 summaries[chain] = {"status": "error", "error": f"{type(exc).__name__}: {str(exc)[:180]}"}
@@ -169,7 +173,7 @@ class DexArbitrageService:
             "opportunities": results[:limit],
             "limitations": [
                 "V2 quotes use stored reserve snapshots and are not atomic execution simulations.",
-                "V3 quotes require a verified chain-specific QuoterV2 address; unconfigured V3 pools are skipped.",
+                "V3 quotes require a verified protocol-specific QuoterV2 address; unsupported V3 pools are skipped.",
                 "Gas is a conservative estimate; final gas and MEV costs require transaction simulation.",
                 "Only enabled pools with fresh state and trusted USD prices are considered.",
                 "No transaction is signed, submitted, or executed.",

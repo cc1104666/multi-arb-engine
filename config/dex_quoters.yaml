@@ -1,8 +1,14 @@
-# Fill only with independently verified QuoterV2 deployments for the matching chain.
-# V3 pools are skipped by the scanner until their chain-specific quoter is configured.
+# Official protocol-specific QuoterV2 deployments. Keep keyed by protocol:
+# different DEX factories on the same chain require their own quoter.
 quoters:
-  ethereum: null
-  arbitrum: null
-  base: null
-  bnb: null
-  optimism: null
+  ethereum:
+    uniswap_v3: '0x61fFE014bA17989E743c5F6cB21bF9697530B21e'
+  arbitrum:
+    uniswap_v3: '0x61fFE014bA17989E743c5F6cB21bF9697530B21e'
+  base:
+    uniswap_v3: '0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a'
+    pancakeswap_v3: '0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997'
+  bnb:
+    pancakeswap_v3: '0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997'
+  optimism:
+    uniswap_v3: '0x61fFE014bA17989E743c5F6cB21bF9697530B21e'
