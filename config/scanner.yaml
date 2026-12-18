@@ -1,0 +1,9 @@
+# Conservative read-only scan defaults. Tune only after replay/backtest validation.
+min_tvl_usd: "25000"
+min_profit_usd: "0.50"
+max_state_age_seconds: 90
+candidate_sizes_usd: ["100", "250", "500", "1000"]
+extra_cost_bps: "2"
+max_hops: 3
+max_routes_per_chain: 500
+scan_interval_seconds: 15

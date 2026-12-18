@@ -1,0 +1,8 @@
+# Fill only with independently verified QuoterV2 deployments for the matching chain.
+# V3 pools are skipped by the scanner until their chain-specific quoter is configured.
+quoters:
+  ethereum: null
+  arbitrum: null
+  base: null
+  bnb: null
+  optimism: null

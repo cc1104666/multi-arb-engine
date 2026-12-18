@@ -1,0 +1,8 @@
+mode: read_only
+trading_enabled: false
+max_total_capital_utilization: 0.60
+max_single_trade_loss_usdt: 20
+max_daily_loss_usdt: 100
+max_leverage: 2
+require_fresh_market_data: true
+require_balance_reconciliation: true

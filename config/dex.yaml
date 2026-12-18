@@ -1,0 +1,74 @@
+# Factory addresses below are copied from official protocol deployment documentation.
+# Discovery is read-only. Historical indexing is opt-in via start_block.
+# A null start_block means begin at the current chain head (new pools only).
+protocols:
+  - chain: ethereum
+    name: uniswap_v2
+    family: constant_product_v2
+    event: PairCreated
+    factory: '0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f'
+    start_block: null
+    enabled: true
+  - chain: arbitrum
+    name: uniswap_v2
+    family: constant_product_v2
+    event: PairCreated
+    factory: '0xf1D7CC64Fb4452F05c498126312eBE29f30Fbcf9'
+    start_block: null
+    enabled: true
+  - chain: optimism
+    name: uniswap_v2
+    family: constant_product_v2
+    event: PairCreated
+    factory: '0x0c3c1c532F1e39EdF36BE9Fe0bE1410313E074Bf'
+    start_block: null
+    enabled: true
+  - chain: ethereum
+    name: uniswap_v3
+    family: concentrated_v3
+    event: PoolCreated
+    factory: '0x1F98431c8aD98523631AE4a59f267346ea31F984'
+    start_block: null
+    enabled: true
+  - chain: arbitrum
+    name: uniswap_v3
+    family: concentrated_v3
+    event: PoolCreated
+    factory: '0x1F98431c8aD98523631AE4a59f267346ea31F984'
+    start_block: null
+    enabled: true
+  - chain: base
+    name: uniswap_v3
+    family: concentrated_v3
+    event: PoolCreated
+    factory: '0x33128a8fC17869897dcE68Ed026d694621f6FDfD'
+    start_block: null
+    enabled: true
+  - chain: optimism
+    name: uniswap_v3
+    family: concentrated_v3
+    event: PoolCreated
+    factory: '0x1F98431c8aD98523631AE4a59f267346ea31F984'
+    start_block: null
+    enabled: true
+  - chain: bnb
+    name: pancakeswap_v3
+    family: concentrated_v3
+    event: PoolCreated
+    factory: '0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865'
+    start_block: null
+    enabled: true
+  - chain: base
+    name: pancakeswap_v3
+    family: concentrated_v3
+    event: PoolCreated
+    factory: '0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865'
+    start_block: null
+    enabled: true
+  # Protocols requiring custom factory/event decoders remain registered but disabled.
+  - {chain: ethereum, name: uniswap_v4, family: hooks, event: PoolManager, factory: null, start_block: null, enabled: false}
+  - {chain: arbitrum, name: camelot, family: protocol_specific, event: null, factory: null, start_block: null, enabled: false}
+  - {chain: base, name: aerodrome, family: stable_and_volatile, event: null, factory: null, start_block: null, enabled: false}
+  - {chain: optimism, name: velodrome, family: stable_and_volatile, event: null, factory: null, start_block: null, enabled: false}
+  - {chain: solana, name: raydium, family: solana_program, event: null, factory: null, start_block: null, enabled: false}
+  - {chain: solana, name: orca, family: solana_program, event: null, factory: null, start_block: null, enabled: false}

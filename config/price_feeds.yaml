@@ -1,0 +1,9 @@
+# Chainlink feed registry. Add only verified feed addresses for the exact chain.
+# No implicit $1 stablecoin peg is assumed; missing prices remain NULL.
+feeds: []
+# Example shape (verify deployment and decimals before enabling):
+# - chain: ethereum
+#   token: '0x...'
+#   feed: '0x...'
+#   quote: USD
+#   max_age_seconds: 3600

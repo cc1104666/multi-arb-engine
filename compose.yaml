@@ -1,0 +1,63 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: arb
+      POSTGRES_PASSWORD: arb_dev_password
+      POSTGRES_DB: arb
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arb -d arb"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["redisdata:/data"]
+
+  nats:
+    image: nats:2-alpine
+    command: ["-js", "-m", "8222"]
+    ports: ["4222:4222", "8222:8222"]
+
+  api:
+    build: .
+    command: ["uvicorn", "apps.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    env_file: .env
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_started}
+      nats: {condition: service_started}
+
+  dex-liquidity:
+    build: .
+    command: ["python", "-m", "apps.worker.dex_liquidity"]
+    env_file: .env
+    profiles: ["workers"]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  dex-arbitrage-scan:
+    build: .
+    command: ["python", "-m", "apps.worker.dex_arbitrage_scan"]
+    env_file: .env
+    profiles: ["workers"]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  dex-discovery:
+    build: .
+    command: ["python", "-m", "apps.worker.dex_discovery"]
+    env_file: .env
+    profiles: ["workers"]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+volumes:
+  pgdata:
+  redisdata:

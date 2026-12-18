@@ -1,0 +1,7 @@
+networks:
+  ethereum: {chain_id: 1, rpc_env: EVM_ETHEREUM_RPC}
+  arbitrum: {chain_id: 42161, rpc_env: EVM_ARBITRUM_RPC}
+  base: {chain_id: 8453, rpc_env: EVM_BASE_RPC}
+  bnb: {chain_id: 56, rpc_env: EVM_BNB_RPC}
+  optimism: {chain_id: 10, rpc_env: EVM_OPTIMISM_RPC}
+  solana: {cluster: mainnet-beta, rpc_env: SOLANA_RPC}
