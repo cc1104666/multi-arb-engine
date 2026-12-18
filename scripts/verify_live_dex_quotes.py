@@ -1,4 +1,4 @@
-"Read-only live DEX quote smoke test for Ethereum, Arbitrum and Base.
+"""Read-only live DEX quote smoke test for Ethereum, Arbitrum and Base.
 
 Uses factory getPair/getPool calls, V2 getReserves, and V3 QuoterV2 eth_call.
 No wallet, signing key, approvals, transaction submission, or token transfer is used.
