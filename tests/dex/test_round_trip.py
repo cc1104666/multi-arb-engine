@@ -108,5 +108,5 @@ async def test_quote_failures_are_recorded_and_do_not_crash_whole_scan():
 
     cycles, errors = await evaluate_two_pool_cycles([pool_a, pool_b], [(WETH, 100)], quote)
     assert len(errors) >= 1
-    assert all(item["leg"] == 1 for item in errors)
+    assert {item["leg"] for item in errors} == {1, 2}
     assert cycles == []
