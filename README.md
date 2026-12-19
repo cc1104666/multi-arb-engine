@@ -129,3 +129,13 @@ curl 'http://localhost:8000/api/v1/dex/arbitrage/opportunities?limit=100'
 Run periodic scanning with `docker compose --profile workers up -d dex-arbitrage-scan`. Tune read-only scan defaults in `config/scanner.yaml`.
 
 The scanner currently uses stored V2 reserve snapshots and read-only V3 Quoter calls. V3 pools are skipped unless a verified QuoterV2 address is supplied. Gas is estimated conservatively from `eth_gasPrice` and a configured wrapped-native token price; final execution costs, MEV, state changes, and atomic route simulation are not yet proven. `config/price_feeds.yaml` must contain verified, fresh USD feeds for relevant tokens, and pools remain disabled until manually reviewed/enabled. With the default empty price-feed registry and disabled pool records, a live scan will correctly return no eligible pools/opportunities. Treat results as research candidates, not executable profit. V3 active-range liquidity is a proxy, not total TVL. Automatic execution contracts are deliberately out of scope until scanner validation is complete.
+
+## Bidirectional two-pool round-trip verification (read-only)
+
+Run `python scripts/verify_live_round_trips.py` after installing the project dependencies. The verifier checks both `WETH -> USDC -> WETH` and `USDC -> WETH -> USDC` cycles across distinct Uniswap V2/V3 and PancakeSwap V3 pools on Ethereum, Arbitrum, and Base.
+
+For each chain it first captures the latest block, then pins Factory lookups, V2 reserve reads, and V3 QuoterV2 `eth_call` requests to that exact block. It evaluates the first leg on one pool and the return leg on a different pool. RPC 429/5xx responses receive bounded retries.
+
+The output ranks **gross** round-trip deltas before gas. A positive gross delta is only a quote candidate, not a confirmed net-profit opportunity: gas, MEV, execution latency, transaction simulation, state drift after the snapshot, token transfer taxes, and atomic execution are not included. The verifier never signs, submits, or broadcasts a transaction.
+
+Offline unit tests cover both route directions, distinct-pool enforcement, chain/token-pair isolation, and quote-error handling. Run them with `python -m pytest -q`.
